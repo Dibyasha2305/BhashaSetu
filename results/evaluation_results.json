@@ -1,0 +1,210 @@
+[
+    {
+        "id": "BS001",
+        "language": "english",
+        "expected_tool": "get_order_status",
+        "predicted_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS002",
+        "language": "hindi",
+        "expected_tool": "get_order_status",
+        "predicted_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS003",
+        "language": "romanized_hindi",
+        "expected_tool": "get_order_status",
+        "predicted_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS004",
+        "language": "hinglish",
+        "expected_tool": "get_order_status",
+        "predicted_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS005",
+        "language": "english",
+        "expected_tool": "get_recent_orders",
+        "predicted_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 2
+        },
+        "predicted_arguments": {
+            "count": 2
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS006",
+        "language": "hindi",
+        "expected_tool": "get_recent_orders",
+        "predicted_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 2
+        },
+        "predicted_arguments": {
+            "count": 2
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS007",
+        "language": "romanized_hindi",
+        "expected_tool": "get_recent_orders",
+        "predicted_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 2
+        },
+        "predicted_arguments": {
+            "count": 2
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS008",
+        "language": "hinglish",
+        "expected_tool": "get_recent_orders",
+        "predicted_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 2
+        },
+        "predicted_arguments": {
+            "count": 2
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS009",
+        "language": "english",
+        "expected_tool": "track_delivery",
+        "predicted_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD102"
+        },
+        "predicted_arguments": {
+            "order_id": "ORD102"
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS010",
+        "language": "hindi",
+        "expected_tool": "track_delivery",
+        "predicted_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD102"
+        },
+        "predicted_arguments": {
+            "order_id": "ORD102"
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS011",
+        "language": "romanized_hindi",
+        "expected_tool": "track_delivery",
+        "predicted_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD102"
+        },
+        "predicted_arguments": {
+            "order_id": "ORD102"
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS012",
+        "language": "hinglish",
+        "expected_tool": "track_delivery",
+        "predicted_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD102"
+        },
+        "predicted_arguments": {
+            "order_id": "ORD102"
+        },
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS013",
+        "language": "english",
+        "expected_tool": null,
+        "predicted_tool": null,
+        "expected_arguments": {},
+        "predicted_arguments": {},
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS014",
+        "language": "hindi",
+        "expected_tool": null,
+        "predicted_tool": null,
+        "expected_arguments": {},
+        "predicted_arguments": {},
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS015",
+        "language": "romanized_hindi",
+        "expected_tool": null,
+        "predicted_tool": null,
+        "expected_arguments": {},
+        "predicted_arguments": {},
+        "tool_correct": true,
+        "arguments_correct": true
+    },
+    {
+        "id": "BS016",
+        "language": "english",
+        "expected_tool": null,
+        "predicted_tool": null,
+        "expected_arguments": {},
+        "predicted_arguments": {},
+        "tool_correct": true,
+        "arguments_correct": true
+    }
+]
