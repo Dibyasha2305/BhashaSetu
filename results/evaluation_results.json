@@ -1,210 +1,274 @@
 [
     {
         "id": "BS001",
+        "query": "What is the status of my order ORD101?",
         "language": "english",
+        "category": "tool_call",
         "expected_tool": "get_order_status",
-        "predicted_tool": "get_order_status",
         "expected_arguments": {
             "order_id": "ORD101"
         },
+        "predicted_tool": "get_order_status",
         "predicted_arguments": {
             "order_id": "ORD101"
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS002",
+        "query": "मेरा ऑर्डर ORD101 किस स्थिति में है?",
         "language": "hindi",
+        "category": "tool_call",
         "expected_tool": "get_order_status",
-        "predicted_tool": "get_order_status",
         "expected_arguments": {
             "order_id": "ORD101"
         },
+        "predicted_tool": "get_order_status",
         "predicted_arguments": {
             "order_id": "ORD101"
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS003",
+        "query": "Mera order ORD101 kis sthiti mein hai?",
         "language": "romanized_hindi",
+        "category": "tool_call",
         "expected_tool": "get_order_status",
-        "predicted_tool": "get_order_status",
         "expected_arguments": {
             "order_id": "ORD101"
         },
+        "predicted_tool": "get_order_status",
         "predicted_arguments": {
             "order_id": "ORD101"
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS004",
+        "query": "Mera ORD101 order abhi kis status mein hai?",
         "language": "hinglish",
+        "category": "tool_call",
         "expected_tool": "get_order_status",
-        "predicted_tool": "get_order_status",
         "expected_arguments": {
             "order_id": "ORD101"
         },
+        "predicted_tool": "get_order_status",
         "predicted_arguments": {
             "order_id": "ORD101"
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS005",
+        "query": "Show me my 2 most recent orders.",
         "language": "english",
+        "category": "tool_call",
         "expected_tool": "get_recent_orders",
-        "predicted_tool": "get_recent_orders",
         "expected_arguments": {
             "count": 2
         },
+        "predicted_tool": "get_recent_orders",
         "predicted_arguments": {
             "count": 2
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS006",
+        "query": "मेरे पिछले 2 ऑर्डर दिखाइए।",
         "language": "hindi",
+        "category": "tool_call",
         "expected_tool": "get_recent_orders",
-        "predicted_tool": "get_recent_orders",
         "expected_arguments": {
             "count": 2
         },
+        "predicted_tool": "get_recent_orders",
         "predicted_arguments": {
             "count": 2
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS007",
+        "query": "Mere pichhle 2 order dikhao.",
         "language": "romanized_hindi",
+        "category": "tool_call",
         "expected_tool": "get_recent_orders",
-        "predicted_tool": "get_recent_orders",
         "expected_arguments": {
             "count": 2
         },
+        "predicted_tool": "get_recent_orders",
         "predicted_arguments": {
             "count": 2
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS008",
+        "query": "Mere last 2 orders dikha do.",
         "language": "hinglish",
+        "category": "tool_call",
         "expected_tool": "get_recent_orders",
-        "predicted_tool": "get_recent_orders",
         "expected_arguments": {
             "count": 2
         },
+        "predicted_tool": "get_recent_orders",
         "predicted_arguments": {
             "count": 2
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS009",
+        "query": "Track the delivery of order ORD102.",
         "language": "english",
+        "category": "tool_call",
         "expected_tool": "track_delivery",
-        "predicted_tool": "track_delivery",
         "expected_arguments": {
             "order_id": "ORD102"
         },
+        "predicted_tool": "track_delivery",
         "predicted_arguments": {
             "order_id": "ORD102"
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS010",
+        "query": "मेरे ऑर्डर ORD102 की डिलीवरी ट्रैक करें।",
         "language": "hindi",
+        "category": "tool_call",
         "expected_tool": "track_delivery",
-        "predicted_tool": "track_delivery",
         "expected_arguments": {
             "order_id": "ORD102"
         },
+        "predicted_tool": "track_delivery",
         "predicted_arguments": {
             "order_id": "ORD102"
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS011",
+        "query": "Mere order ORD102 ki delivery track karo.",
         "language": "romanized_hindi",
+        "category": "tool_call",
         "expected_tool": "track_delivery",
-        "predicted_tool": "track_delivery",
         "expected_arguments": {
             "order_id": "ORD102"
         },
+        "predicted_tool": "track_delivery",
         "predicted_arguments": {
             "order_id": "ORD102"
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS012",
+        "query": "ORD102 ki delivery ka status track kar do.",
         "language": "hinglish",
+        "category": "tool_call",
         "expected_tool": "track_delivery",
-        "predicted_tool": "track_delivery",
         "expected_arguments": {
             "order_id": "ORD102"
         },
+        "predicted_tool": "track_delivery",
         "predicted_arguments": {
             "order_id": "ORD102"
         },
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": true,
+        "error": null
     },
     {
         "id": "BS013",
+        "query": "Hello! How are you?",
         "language": "english",
+        "category": "no_tool",
         "expected_tool": null,
-        "predicted_tool": null,
         "expected_arguments": {},
+        "predicted_tool": null,
         "predicted_arguments": {},
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": null,
+        "error": null
     },
     {
         "id": "BS014",
+        "query": "नमस्ते, आप कैसे हैं?",
         "language": "hindi",
+        "category": "no_tool",
         "expected_tool": null,
-        "predicted_tool": null,
         "expected_arguments": {},
+        "predicted_tool": null,
         "predicted_arguments": {},
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": null,
+        "error": null
     },
     {
         "id": "BS015",
+        "query": "Mujhe ek chhoti si kavita sunao.",
         "language": "romanized_hindi",
+        "category": "no_tool",
         "expected_tool": null,
-        "predicted_tool": null,
         "expected_arguments": {},
+        "predicted_tool": null,
         "predicted_arguments": {},
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": null,
+        "error": null
     },
     {
         "id": "BS016",
+        "query": "Can you explain what artificial intelligence is?",
         "language": "english",
+        "category": "no_tool",
         "expected_tool": null,
-        "predicted_tool": null,
         "expected_arguments": {},
+        "predicted_tool": null,
         "predicted_arguments": {},
+        "status": "correct",
         "tool_correct": true,
-        "arguments_correct": true
+        "arguments_correct": null,
+        "error": null
     }
 ]
