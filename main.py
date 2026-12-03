@@ -900,3 +900,14 @@ def run_benchmark(request: BenchmarkRequest):
 
         "results": results,
     }
+
+import httpx
+
+@app.get("/api/debug/network")
+async def debug_network():
+    async with httpx.AsyncClient(timeout=10) as client:
+        response = await client.get("https://api.ipify.org")
+        return {
+            "outbound_ip": response.text,
+            "region": "Render Singapore"
+        }
