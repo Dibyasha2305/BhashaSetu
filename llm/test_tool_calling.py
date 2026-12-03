@@ -39,7 +39,7 @@ config = types.GenerateContentConfig(
 )
 
 # User's natural-language query
-query = "Mera order ORD101 ka status batao."
+query = "Where is my ORD101 package right now?"
 
 print("\nBHASHASETU - FUNCTION CALLING TEST")
 print("=" * 45)

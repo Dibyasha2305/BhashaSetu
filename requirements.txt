@@ -2,3 +2,5 @@ pandas
 numpy
 python-dotenv
 google-genai
+fastapi
+uvicorn[standard]

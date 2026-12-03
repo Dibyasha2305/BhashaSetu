@@ -1,52 +1,57 @@
 
-# BhashaSetu
-# Tool Schemas for LLM Integration
-
 TOOL_SCHEMAS = [
-
     {
         "name": "get_order_status",
-        "description": "Retrieve the status and amount of a specific order.",
+        "description": (
+            "Get the overall status and total amount of a specific order. "
+            "Use this when the user asks whether an order is processing, "
+            "shipped, delivered, or cancelled."
+        ),
         "parameters": {
-            "type": "object",
+            "type": "OBJECT",
             "properties": {
                 "order_id": {
-                    "type": "string",
-                    "description": "Unique ID of the order."
+                    "type": "STRING",
+                    "description": "The unique order ID, for example ORD101."
                 }
             },
             "required": ["order_id"]
         }
     },
-
     {
         "name": "get_recent_orders",
-        "description": "Retrieve the most recent orders.",
+        "description": (
+            "Retrieve a specified number of the user's most recent orders. "
+            "Use this when the user asks to see or list recent orders."
+        ),
         "parameters": {
-            "type": "object",
+            "type": "OBJECT",
             "properties": {
                 "count": {
-                    "type": "integer",
+                    "type": "INTEGER",
                     "description": "Number of recent orders to retrieve."
                 }
             },
             "required": ["count"]
         }
     },
-
     {
         "name": "track_delivery",
-        "description": "Track the delivery status of a specific order.",
+        "description": (
+            "Get delivery-specific tracking information for an order, "
+            "including delivery status, current location, and estimated "
+            "delivery date. Use this when the user asks where a package is, "
+            "or asks to track its delivery."
+        ),
         "parameters": {
-            "type": "object",
+            "type": "OBJECT",
             "properties": {
                 "order_id": {
-                    "type": "string",
-                    "description": "Unique ID of the order to track."
+                    "type": "STRING",
+                    "description": "The unique order ID, for example ORD101."
                 }
             },
             "required": ["order_id"]
         }
     }
-
 ]

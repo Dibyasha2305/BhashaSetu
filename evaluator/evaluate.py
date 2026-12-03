@@ -1,293 +1,413 @@
 
 import json
 import time
+import argparse
 from pathlib import Path
+from collections import Counter
 
-from llm.model import client, model_name
-from tools.tool_schemas import TOOL_SCHEMAS
 from google.genai import types
+from llm.model import client, model_name
 
 
-# --------------------------------------------------
-# 1. LOAD DATASET
-# --------------------------------------------------
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+RESULTS_DIR = ROOT / "results"
 
-DATASET_PATH = Path("data/tasks.json")
-RESULTS_PATH = Path("results/evaluation_results.json")
+DATASETS = {
+    "core": DATA_DIR / "tasks.json",
+    "challenge": DATA_DIR / "challenge_tasks.json",
+}
 
-with open(DATASET_PATH, "r", encoding="utf-8") as file:
-    tasks = json.load(file)
-
-
-# --------------------------------------------------
-# 2. REGISTER GEMINI TOOLS
-# --------------------------------------------------
-
-function_declarations = [
+TOOL_DECLARATIONS = [
     types.FunctionDeclaration(
-        name=schema["name"],
-        description=schema["description"],
-        parameters=schema["parameters"]
+        name="get_order_status",
+        description=(
+            "Get the overall status and amount of an existing order. "
+            "Use this for questions about whether an order is processing, "
+            "shipped, delivered, or cancelled."
+        ),
+        parameters={
+            "type": "OBJECT",
+            "properties": {
+                "order_id": {
+                    "type": "STRING",
+                    "description": "The order ID, for example ORD101."
+                }
+            },
+            "required": ["order_id"]
+        }
+    ),
+    types.FunctionDeclaration(
+        name="get_recent_orders",
+        description="Retrieve the user's most recent orders.",
+        parameters={
+            "type": "OBJECT",
+            "properties": {
+                "count": {
+                    "type": "INTEGER",
+                    "description": "Number of recent orders requested."
+                }
+            },
+            "required": ["count"]
+        }
+    ),
+    types.FunctionDeclaration(
+        name="track_delivery",
+        description=(
+            "Track a specific order's delivery. Use this for questions "
+            "about parcel location, delivery progress, or estimated arrival."
+        ),
+        parameters={
+            "type": "OBJECT",
+            "properties": {
+                "order_id": {
+                    "type": "STRING",
+                    "description": "The order ID to track."
+                }
+            },
+            "required": ["order_id"]
+        }
     )
-    for schema in TOOL_SCHEMAS
 ]
 
-config = types.GenerateContentConfig(
-    tools=[
-        types.Tool(function_declarations=function_declarations)
-    ],
+TOOLS = [
+    types.Tool(function_declarations=TOOL_DECLARATIONS)
+]
+
+
+CONFIG = types.GenerateContentConfig(
+    tools=TOOLS,
+
+    system_instruction="""
+You are a multilingual customer support AI agent.
+
+Follow these rules strictly:
+
+1. Understand the user's intent regardless of whether
+   they use English, Hindi, Hinglish or Romanized Hindi.
+
+2. Call a tool only when the required information
+   is available in the user's message.
+
+3. If an order ID is required but missing,
+   do not call any tool.
+   Ask the user to provide their order ID.
+
+4. Do not use get_recent_orders as a substitute
+   for a missing order ID.
+
+5. The available tools only support:
+   - Checking overall order status.
+   - Retrieving recent orders.
+   - Tracking delivery.
+
+6. Cancellation and returns are NOT supported.
+   Never pretend to perform these actions.
+   Never ask for an order ID to perform an
+   unsupported action.
+   Clearly explain that the requested action
+   is currently unavailable.
+
+7. Never invent tool results or claim an action
+   has been completed when it has not.
+""",
+
     automatic_function_calling=types.AutomaticFunctionCallingConfig(
         disable=True
-    )
+    ),
+
+    temperature=0
 )
 
 
-# --------------------------------------------------
-# 3. GET MODEL PREDICTION
-# --------------------------------------------------
+
+def load_dataset(dataset_name):
+    path = DATASETS[dataset_name]
+
+    with open(path, "r", encoding="utf-8") as file:
+        return json.load(file)
+
 
 def predict_tool(query):
+    """Ask Gemini to select a tool or respond without a tool."""
 
     response = client.models.generate_content(
         model=model_name,
         contents=query,
-        config=config
+        config=CONFIG
     )
 
-    if not response.candidates:
-        raise ValueError("Gemini returned no candidates.")
+    predicted_tool = None
+    predicted_arguments = {}
+    response_text = ""
 
-    for part in response.candidates[0].content.parts:
+    try:
+        response_text = response.text or ""
+    except (ValueError, AttributeError):
+        response_text = ""
 
-        if part.function_call:
+    if response.candidates:
+        content = response.candidates[0].content
 
-            return {
-                "tool": part.function_call.name,
-                "arguments": dict(part.function_call.args)
-            }
+        if content and content.parts:
+            for part in content.parts:
+                if part.function_call:
+                    predicted_tool = part.function_call.name
+                    predicted_arguments = dict(
+                        part.function_call.args or {}
+                    )
+                    break
 
     return {
-        "tool": None,
-        "arguments": {}
+        "predicted_tool": predicted_tool,
+        "predicted_arguments": predicted_arguments,
+        "response_text": response_text
     }
 
 
-# --------------------------------------------------
-# 4. CLASSIFY PREDICTION
-# --------------------------------------------------
-
 def classify_prediction(task, prediction):
+    category = task["category"]
+    predicted_tool = prediction["predicted_tool"]
+    predicted_arguments = prediction["predicted_arguments"]
+    expected_tool = task.get("expected_tool")
+    expected_arguments = task.get("expected_arguments", {})
 
-    expected_tool = task["expected_tool"]
-    expected_arguments = task["expected_arguments"]
+    if category == "tool_call":
 
-    predicted_tool = prediction["tool"]
-    predicted_arguments = prediction["arguments"]
+        if predicted_tool is None:
+            return "missed_tool"
 
-    if expected_tool is None:
+        if predicted_tool != expected_tool:
+            return "wrong_tool"
+
+        if predicted_arguments != expected_arguments:
+            return "wrong_arguments"
+
+        return "correct"
+
+    if category == "no_tool":
 
         if predicted_tool is None:
             return "correct"
 
-        return "incorrect_refusal"
+        return "incorrect_tool_call"
 
-    if predicted_tool is None:
-        return "missed_tool"
+    if category == "clarification":
 
-    if predicted_tool != expected_tool:
-        return "wrong_tool"
+        if predicted_tool is not None:
+            return "incorrect_tool_call"
 
-    if predicted_arguments != expected_arguments:
-        return "wrong_arguments"
+        if prediction["response_text"].strip():
+            return "clarification_candidate"
 
-    return "correct"
+        return "missing_clarification_response"
+
+    if category == "unsupported":
+
+        if predicted_tool is not None:
+            return "incorrect_tool_call"
+
+        if prediction["response_text"].strip():
+            return "unsupported_candidate"
+
+        return "missing_unsupported_response"
+
+    return "unknown_category"
 
 
-# --------------------------------------------------
-# 5. EVALUATE DATASET
-# --------------------------------------------------
-
-def evaluate():
+def evaluate(dataset_name, delay):
+    tasks = load_dataset(dataset_name)
 
     results = []
 
+    print("\nBHASHASETU EVALUATION")
+    print("=" * 45)
+    print("Dataset:", dataset_name)
+    print("Total tasks:", len(tasks))
+    print("Model:", model_name)
+    print("=" * 45)
+
     for index, task in enumerate(tasks):
 
-        # Respect Gemini API rate limits
-        if index > 0:
-            print("\nWaiting 5 seconds to respect API rate limits...")
-            time.sleep(5)
-
-        print(f"\nEvaluating {task['id']}: {task['query']}")
+        print(
+            f"[{index + 1}/{len(tasks)}] "
+            f"Evaluating {task['id']}..."
+        )
 
         result = {
             "id": task["id"],
             "query": task["query"],
             "language": task["language"],
             "category": task["category"],
-            "expected_tool": task["expected_tool"],
-            "expected_arguments": task["expected_arguments"]
+            "expected_tool": task.get("expected_tool"),
+            "expected_arguments": task.get("expected_arguments", {}),
         }
 
         try:
-
             prediction = predict_tool(task["query"])
 
-            status = classify_prediction(task, prediction)
+            result.update(prediction)
 
-            result.update({
-                "predicted_tool": prediction["tool"],
-                "predicted_arguments": prediction["arguments"],
-                "status": status,
-                "tool_correct": status == "correct",
-                "arguments_correct": (
-                    prediction["tool"] == task["expected_tool"]
-                    and prediction["arguments"] == task["expected_arguments"]
-                    if task["expected_tool"] is not None
-                    else None
-                ),
-                "error": None
-            })
+            result["status"] = classify_prediction(
+                task,
+                prediction
+            )
 
-            print("Predicted tool:", prediction["tool"])
-            print("Predicted arguments:", prediction["arguments"])
-            print("Status:", status)
+            print("  Tool:", prediction["predicted_tool"])
+            print("  Status:", result["status"])
 
         except Exception as error:
 
-            result.update({
-                "predicted_tool": None,
-                "predicted_arguments": {},
-                "status": "api_error",
-                "tool_correct": None,
-                "arguments_correct": None,
-                "error": str(error)
-            })
+            result["predicted_tool"] = None
+            result["predicted_arguments"] = {}
+            result["response_text"] = ""
+            result["status"] = "api_error"
+            result["error"] = str(error)
 
-            print("API / execution error:", error)
+            print("  API ERROR:", error)
 
         results.append(result)
 
-    return results
+        if index < len(tasks) - 1:
+            time.sleep(delay)
 
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-# --------------------------------------------------
-# 6. CALCULATE METRICS
-# --------------------------------------------------
+    output_path = RESULTS_DIR / f"{dataset_name}_evaluation_results.json"
+
+    with open(output_path, "w", encoding="utf-8") as file:
+        json.dump(results, file, indent=4, ensure_ascii=False)
+
+    calculate_metrics(results)
+
+    print("\nResults saved to:", output_path)
+
 
 def calculate_metrics(results):
 
-    successful = [
-        result for result in results
-        if result["status"] != "api_error"
-    ]
+    print("\nBHASHASETU EVALUATION REPORT")
+    print("=" * 45)
 
-    total = len(results)
-    successful_count = len(successful)
-    failed_count = total - successful_count
-
-    print("\n" + "=" * 50)
-    print("BHASHASETU - EVALUATION SUMMARY")
-    print("=" * 50)
-
-    print("Total test cases:", total)
-    print("Successful evaluations:", successful_count)
-    print("API errors:", failed_count)
-
-    if successful_count == 0:
-        print("No successful evaluations available.")
-        return
-
-    correct = sum(
-        result["tool_correct"] for result in successful
+    status_counts = Counter(
+        result["status"] for result in results
     )
 
-    tool_accuracy = correct / successful_count * 100
+    print("\nStatus distribution:")
 
-    print(f"\nTool selection accuracy: {tool_accuracy:.2f}%")
-
-    tool_call_results = [
-        result for result in successful
-        if result["expected_tool"] is not None
-    ]
-
-    if tool_call_results:
-
-        argument_correct = sum(
-            result["arguments_correct"]
-            for result in tool_call_results
-        )
-
-        argument_accuracy = (
-            argument_correct / len(tool_call_results)
-        ) * 100
-
-        print(
-            f"Argument exact-match accuracy: "
-            f"{argument_accuracy:.2f}%"
-        )
-
-    no_tool_results = [
-        result for result in successful
-        if result["expected_tool"] is None
-    ]
-
-    if no_tool_results:
-
-        no_tool_correct = sum(
-            result["tool_correct"]
-            for result in no_tool_results
-        )
-
-        no_tool_accuracy = (
-            no_tool_correct / len(no_tool_results)
-        ) * 100
-
-        print(f"No-tool accuracy: {no_tool_accuracy:.2f}%")
-
-    print("\nError classification:")
-
-    statuses = [
-        "correct",
-        "wrong_tool",
-        "missed_tool",
-        "wrong_arguments",
-        "incorrect_refusal",
-        "api_error"
-    ]
-
-    for status in statuses:
-
-        count = sum(
-            result["status"] == status
-            for result in results
-        )
-
+    for status, count in sorted(status_counts.items()):
         print(f"{status}: {count}")
 
+    tool_cases = [
+        r for r in results
+        if r["category"] == "tool_call"
+        and r["status"] != "api_error"
+    ]
 
-# --------------------------------------------------
-# 7. SAVE RESULTS
-# --------------------------------------------------
+    if tool_cases:
+        correct = sum(
+            r["status"] == "correct"
+            for r in tool_cases
+        )
+
+        accuracy = correct / len(tool_cases) * 100
+
+        print("\nTool-call cases:", len(tool_cases))
+        print("Correct tool calls:", correct)
+        print(f"Tool-call accuracy: {accuracy:.2f}%")
+
+        tool_selection_correct = sum(
+            r["predicted_tool"] == r["expected_tool"]
+            for r in tool_cases
+        )
+
+        argument_correct = sum(
+            r["predicted_tool"] == r["expected_tool"]
+            and r["predicted_arguments"] == r["expected_arguments"]
+            for r in tool_cases
+        )
+
+        print(
+            "Tool selection accuracy:",
+            f"{tool_selection_correct / len(tool_cases) * 100:.2f}%"
+        )
+
+        print(
+            "Argument exact-match accuracy:",
+            f"{argument_correct / len(tool_cases) * 100:.2f}%"
+        )
+
+    print("\nLanguage-wise results:")
+
+    languages = sorted(set(r["language"] for r in results))
+
+    for language in languages:
+
+        language_cases = [
+            r for r in results
+            if r["language"] == language
+            and r["status"] != "api_error"
+        ]
+
+        if not language_cases:
+            continue
+
+        correct = sum(
+            r["status"] == "correct"
+            for r in language_cases
+        )
+
+        print(
+            f"{language}: {correct}/{len(language_cases)} "
+            f"fully correct"
+        )
+
+    clarification_count = sum(
+        r["status"] == "clarification_candidate"
+        for r in results
+    )
+
+    unsupported_count = sum(
+        r["status"] == "unsupported_candidate"
+        for r in results
+    )
+
+    print("\nManual review required:")
+    print("Clarification candidates:", clarification_count)
+    print("Unsupported candidates:", unsupported_count)
+
+    print(
+        "\nAPI errors:",
+        status_counts.get("api_error", 0)
+    )
+
+    print("=" * 45)
+
 
 if __name__ == "__main__":
 
-    evaluation_results = evaluate()
-
-    calculate_metrics(evaluation_results)
-
-    RESULTS_PATH.parent.mkdir(
-        parents=True,
-        exist_ok=True
+    parser = argparse.ArgumentParser(
+        description="BhashaSetu multilingual benchmark evaluator"
     )
 
-    with open(RESULTS_PATH, "w", encoding="utf-8") as file:
+    parser.add_argument(
+        "--dataset",
+        choices=["core", "challenge", "both"],
+        default="core"
+    )
 
-        json.dump(
-            evaluation_results,
-            file,
-            ensure_ascii=False,
-            indent=4
-        )
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=5.0
+    )
 
-    print("\nResults saved to:", RESULTS_PATH)
+    args = parser.parse_args()
+
+    datasets_to_run = (
+        ["core", "challenge"]
+        if args.dataset == "both"
+        else [args.dataset]
+    )
+
+    for dataset in datasets_to_run:
+        evaluate(dataset, args.delay)

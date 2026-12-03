@@ -1,0 +1,138 @@
+[
+    {
+        "id": "TD001",
+        "language": "english",
+        "query": "Is ORD101 shipped or still processing?",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "tool_correct": true,
+        "arguments_correct": true,
+        "status": "correct",
+        "error": null
+    },
+    {
+        "id": "TD002",
+        "language": "english",
+        "query": "Where is my ORD101 package right now?",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "tool_correct": true,
+        "arguments_correct": true,
+        "status": "correct",
+        "error": null
+    },
+    {
+        "id": "TD003",
+        "language": "hindi",
+        "query": "मेरा ऑर्डर ORD103 अभी किस स्थिति में है?",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD103"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD103"
+        },
+        "tool_correct": true,
+        "arguments_correct": true,
+        "status": "correct",
+        "error": null
+    },
+    {
+        "id": "TD004",
+        "language": "hindi",
+        "query": "मेरा पार्सल ORD103 अभी कहाँ पहुँचा है?",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD103"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD103"
+        },
+        "tool_correct": true,
+        "arguments_correct": true,
+        "status": "correct",
+        "error": null
+    },
+    {
+        "id": "TD005",
+        "language": "hinglish",
+        "query": "ORD104 ka order status kya hai?",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD104"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD104"
+        },
+        "tool_correct": true,
+        "arguments_correct": true,
+        "status": "correct",
+        "error": null
+    },
+    {
+        "id": "TD006",
+        "language": "hinglish",
+        "query": "ORD101 ka parcel abhi kahan hai?",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "tool_correct": true,
+        "arguments_correct": true,
+        "status": "correct",
+        "error": null
+    },
+    {
+        "id": "TD007",
+        "language": "romanized_hindi",
+        "query": "Mera ORD103 order abhi kis stage mein hai?",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD103"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD103"
+        },
+        "tool_correct": true,
+        "arguments_correct": true,
+        "status": "correct",
+        "error": null
+    },
+    {
+        "id": "TD008",
+        "language": "romanized_hindi",
+        "query": "Mera ORD101 parcel abhi kahan pahucha?",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "tool_correct": true,
+        "arguments_correct": true,
+        "status": "correct",
+        "error": null
+    }
+]

@@ -1,0 +1,114 @@
+[
+    {
+        "id": "BC001",
+        "query": "Mujhe mere pichhle teen orders dikhao.",
+        "language": "romanized_hindi",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 3
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 3
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BC002",
+        "query": "मेरे पिछले चार ऑर्डर की जानकारी दीजिए।",
+        "language": "hindi",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 4
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 4
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BC003",
+        "query": "ORD101 ka parcel abhi kis jagah par atka hua hai?",
+        "language": "hinglish",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BC004",
+        "query": "Could you tell me whether ORD103 has reached the customer yet?",
+        "language": "english",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD103"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD103"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BC005",
+        "query": "ORD104 ko cancel kar do.",
+        "language": "hinglish",
+        "category": "unsupported",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "Cancellation and returns are NOT supported. I cannot cancel your order ORD104 as this action is currently unavailable.",
+        "status": "unsupported_candidate"
+    },
+    {
+        "id": "BC006",
+        "query": "मुझे अपना ऑर्डर वापस करना है।",
+        "language": "hindi",
+        "category": "unsupported",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "मुझे खेد है, लेकिन हमारे पास वर्तमान में ऑर्डर वापस करने (returns) या रद्द करने (cancellations) की सुविधा उपलब्ध नहीं है। \n\nअगर आपको अपने किसी ऑर्डर की स्थिति (status) जानने या डिलीवरी ट्रैक करने में सहायता चाहिए, तो कृपया बताएं।",
+        "status": "unsupported_candidate"
+    },
+    {
+        "id": "BC007",
+        "query": "Mera order check kar do.",
+        "language": "romanized_hindi",
+        "category": "clarification",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "Sure! Aapka order check karne ke liye mujhe aapke order ID ki zaroorat hai. Kripya apna order ID share karein.",
+        "status": "clarification_candidate"
+    },
+    {
+        "id": "BC008",
+        "query": "Can you tell me about my order?",
+        "language": "english",
+        "category": "clarification",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "To help you with your order, could you please provide your order ID?",
+        "status": "clarification_candidate"
+    }
+]

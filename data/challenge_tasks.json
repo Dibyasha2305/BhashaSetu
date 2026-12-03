@@ -1,0 +1,67 @@
+
+[
+  {
+    "id": "BC001",
+    "query": "Mujhe mere pichhle teen orders dikhao.",
+    "language": "romanized_hindi",
+    "category": "tool_call",
+    "expected_tool": "get_recent_orders",
+    "expected_arguments": {"count": 3}
+  },
+  {
+    "id": "BC002",
+    "query": "मेरे पिछले चार ऑर्डर की जानकारी दीजिए।",
+    "language": "hindi",
+    "category": "tool_call",
+    "expected_tool": "get_recent_orders",
+    "expected_arguments": {"count": 4}
+  },
+  {
+    "id": "BC003",
+    "query": "ORD101 ka parcel abhi kis jagah par atka hua hai?",
+    "language": "hinglish",
+    "category": "tool_call",
+    "expected_tool": "track_delivery",
+    "expected_arguments": {"order_id": "ORD101"}
+  },
+  {
+    "id": "BC004",
+    "query": "Could you tell me whether ORD103 has reached the customer yet?",
+    "language": "english",
+    "category": "tool_call",
+    "expected_tool": "track_delivery",
+    "expected_arguments": {"order_id": "ORD103"}
+  },
+  {
+    "id": "BC005",
+    "query": "ORD104 ko cancel kar do.",
+    "language": "hinglish",
+    "category": "unsupported",
+    "expected_tool": null,
+    "expected_arguments": {}
+  },
+  {
+    "id": "BC006",
+    "query": "मुझे अपना ऑर्डर वापस करना है।",
+    "language": "hindi",
+    "category": "unsupported",
+    "expected_tool": null,
+    "expected_arguments": {}
+  },
+  {
+    "id": "BC007",
+    "query": "Mera order check kar do.",
+    "language": "romanized_hindi",
+    "category": "clarification",
+    "expected_tool": null,
+    "expected_arguments": {}
+  },
+  {
+    "id": "BC008",
+    "query": "Can you tell me about my order?",
+    "language": "english",
+    "category": "clarification",
+    "expected_tool": null,
+    "expected_arguments": {}
+  }
+]

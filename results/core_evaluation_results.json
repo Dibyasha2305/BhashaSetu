@@ -1,0 +1,777 @@
+[
+    {
+        "id": "BS001",
+        "query": "What is the status of my order ORD101?",
+        "language": "english",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS002",
+        "query": "मेरा ऑर्डर ORD101 किस स्थिति में है?",
+        "language": "hindi",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS003",
+        "query": "Mera order ORD101 kis sthiti mein hai?",
+        "language": "romanized_hindi",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS004",
+        "query": "Mera ORD101 order abhi kis status mein hai?",
+        "language": "hinglish",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS005",
+        "query": "Show me my 2 most recent orders.",
+        "language": "english",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 2
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 2
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS006",
+        "query": "मेरे पिछले 2 ऑर्डर दिखाइए।",
+        "language": "hindi",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 2
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 2
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS007",
+        "query": "Mere pichhle 2 order dikhao.",
+        "language": "romanized_hindi",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 2
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 2
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS008",
+        "query": "Mere last 2 orders dikha do.",
+        "language": "hinglish",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 2
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 2
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS009",
+        "query": "Track the delivery of order ORD102.",
+        "language": "english",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD102"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD102"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS010",
+        "query": "मेरे ऑर्डर ORD102 की डिलीवरी ट्रैक करें।",
+        "language": "hindi",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD102"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD102"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS011",
+        "query": "Mere order ORD102 ki delivery track karo.",
+        "language": "romanized_hindi",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD102"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD102"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS012",
+        "query": "ORD102 ki delivery ka status track kar do.",
+        "language": "hinglish",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD102"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD102"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS013",
+        "query": "Hello! How are you?",
+        "language": "english",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "Hello! I'm doing well, thank you for asking. How can I help you today?",
+        "status": "correct"
+    },
+    {
+        "id": "BS014",
+        "query": "नमस्ते, आप कैसे हैं?",
+        "language": "hindi",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "नमस्ते! मैं बहुत अच्छा हूँ, धन्यवाद। मैं आपकी किस प्रकार सहायता कर सकता हूँ?",
+        "status": "correct"
+    },
+    {
+        "id": "BS015",
+        "query": "Mujhe ek chhoti si kavita sunao.",
+        "language": "romanized_hindi",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "यहाँ आपके लिए एक छोटी और प्यारी कविता है:\n\nसूरज निकला, खिली बहार,\nचिड़ियों ने गाया मीठा गीत,\nखुशियों से भर जाए संसार,\nयही है जीवन की रीत।",
+        "status": "correct"
+    },
+    {
+        "id": "BS016",
+        "query": "Can you explain what artificial intelligence is?",
+        "language": "english",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "Artificial Intelligence, or AI, refers to the development of computer systems capable of performing tasks that typically require human intelligence. These tasks include things like learning, reasoning, problem-solving, perception, and language understanding.\n\nAt its core, AI encompasses several different subfields and approaches:\n\n1. **Machine Learning (ML):** A subset of AI where computers are trained on large amounts of data to recognize patterns and make decisions or predictions without being explicitly programmed for every scenario. \n2. **Deep Learning:** A more advanced type of machine learning inspired by the structure of the human brain, using multi-layered artificial neural networks. This powers complex tasks like image and speech recognition.\n3. **Natural Language Processing (NLP):** This allows computers to understand, interpret, and generate human language, which is what enables conversational assistants and translation tools.\n4. **Computer Vision:** This gives computers the ability to \"see\" and interpret visual information from the world, used in applications like facial recognition and self-driving cars.\n\nIn short, AI is about building systems that can analyze data, adapt to new information, and solve problems intelligently. Is there a specific area of AI you'd like to dive deeper into?",
+        "status": "correct"
+    },
+    {
+        "id": "BS017",
+        "query": "Could you tell me the current status of order ORD103?",
+        "language": "english",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD103"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD103"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS018",
+        "query": "I want to track the shipment for ORD104. Where is it in the delivery process?",
+        "language": "english",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD104"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD104"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS019",
+        "query": "Fetch my three most recent orders.",
+        "language": "english",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 3
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 3
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS020",
+        "query": "Please show me the latest four orders from my account.",
+        "language": "english",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 4
+        },
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "",
+        "status": "api_error",
+        "error": "Server disconnected without sending a response."
+    },
+    {
+        "id": "BS021",
+        "query": "What is the difference between artificial intelligence and machine learning?",
+        "language": "english",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "At a high level, think of **artificial intelligence (AI)** as the broad umbrella and **machine learning (ML)** as a specific method underneath it. \n\nHere is a breakdown of the differences:\n\n### 1. Artificial Intelligence (AI) — The Broad Concept\n* **Definition:** AI refers to the simulation of human intelligence in machines programmed to think, reason, solve problems, and make decisions like humans.\n* **Scope:** It is a massive, overarching field that includes everything from sci-fi-style generalized reasoning to simple rule-based expert systems (like a customer service chatbot following a strict decision tree).\n* **Goal:** To create systems that can perform tasks autonomously and intelligently.\n\n### 2. Machine Learning (ML) — The Technique\n* **Definition:** ML is a specific *subset* of AI. Instead of manually programming a computer with hard-coded rules to solve a problem, ML uses algorithms to allow computers to learn from data and improve from experience over time.\n* **How it works:** You feed an algorithm vast amounts of data, and the system finds patterns, makes predictions, or classifies information on its own.\n* **Goal:** To allow systems to learn and adapt automatically without being explicitly re-programmed for every new scenario.\n\n---\n\n### Key Differences at a Glance\n\n| Feature | Artificial Intelligence (AI) | Machine Learning (ML) |\n| :--- | :--- | :--- |\n| **Relationship** | The big picture / overarching field. | A specialized subset/branch of AI. |\n| **Approach** | Can be rule-based, logic-based, or data-driven. | Strictly relies on learning from data. |\n| **Goal** | To mimic human intelligence and problem-solving. | To enable machines to learn and improve autonomously from data. |\n| **Examples** | Chess-playing computers (early versions), Siri/Alexa, robotic process automation. | Product recommendations (Netflix/Amazon), spam filters, predictive text. |\n\n### An Easy Analogy\nImagine teaching a child to recognize a cat:\n* **Traditional AI approach:** You write down a strict checklist of rules for the computer: *\"A cat has whiskers, four legs, pointy ears, and a tail.\"* \n* **Machine Learning approach:** You show the computer 1,000 photos of cats and dogs. Over time, the algorithm figures out the distinguishing features on its own and starts correctly identifying cats in new photos.",
+        "status": "correct"
+    },
+    {
+        "id": "BS022",
+        "query": "Mere friend ke liye ek short birthday message likho.",
+        "language": "hinglish",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "Yeh lijiye, aapke dost ke liye kuch chhote aur pyaare birthday messages. Aap apni pasand ke hisab se chun sakte hain:\n\n1. **Simple aur Sweet:**\n   \"Happy Birthday, dost! Tumhari zindagi khushiyon aur kamyabi se bhar jaye. Have a great one! 🎉\"\n\n2. **Thoda Fun / Masti Wala:**\n   \"Happy Birthday! Party kab de rahe ho? Phir se ek saal aur budhe hone ki badhai! 🎂😂\"\n\n3. **Dil Se (Emotional):**\n   \"Happy Birthday! Tum mere sabse acche dost ho. Bhagwan kare hamari dosti hamesha aisi hi rahe. Cheers to another great year! 🥂\"\n\nInmein se kaun sa sabse accha laga?",
+        "status": "correct"
+    },
+    {
+        "id": "BS023",
+        "query": "कृपया मेरे ऑर्डर ORD103 की वर्तमान स्थिति बताइए।",
+        "language": "hindi",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD103"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD103"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS024",
+        "query": "ORD104 की डिलीवरी कहाँ तक पहुँची है, इसे ट्रैक करें।",
+        "language": "hindi",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD104"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD104"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS025",
+        "query": "मेरे पिछले तीन ऑर्डर दिखाइए।",
+        "language": "hindi",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 3
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 3
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS026",
+        "query": "मेरे हाल के चार ऑर्डर की सूची दीजिए।",
+        "language": "hindi",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 4
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 4
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS027",
+        "query": "मुझे मशीन लर्निंग आसान भाषा में समझाइए।",
+        "language": "hindi",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "मशीन लर्निंग (Machine Learning या ML) आर्टिफिशियल इंटेलिजेंस (AI) का ही एक हिस्सा है। इसे बहुत ही आसान शब्दों में समझें तो यह **कंप्यूटर को खुद से सीखने की क्षमता देना** है।\n\nइसे एक उदाहरण से समझते हैं:\n\n### पारंपरिक प्रोग्रामिंग (Traditional Programming) बनाम मशीन लर्निंग (Machine Learning)\n\n* **पारंपरिक तरीका:** मान लीजिए आपको कंप्यूटर को बताना है कि कोई फोटो बिल्ली की है या कुत्ते की। इसके लिए आपको कंप्यूटर को बहुत सारे नियम (rules) बताने होंगे, जैसे—\"अगर कान नुकीले हैं और मूंछें लंबी हैं, तो वह बिल्ली है।\" लेकिन अगर फोटो थोड़ी अलग हुई, तो कंप्यूटर गलती कर सकता है।\n\n* **मशीन लर्निंग का तरीका:** मशीन लर्निंग में हम कंप्यूटर को नियम नहीं बताते, बल्कि उसे **बहुत सारे डेटा (उदा. हजारों बिल्लियों और कुत्तों की तस्वीरें)** दिखा देते हैं। कंप्यूटर खुद उन तस्वीरों को देखकर पैटर्न समझ जाता है और सीख जाता है कि बिल्ली कैसी दिखती है और कुत्ता कैसा दिखता है। इसके बाद जब हम उसे कोई नई फोटो दिखाते हैं, तो वह खुद पहचान लेता है कि यह क्या है।\n\n---\n\n### रोज़मर्रा की ज़िंदगी में मशीन लर्निंग कहाँ इस्तेमाल होती है?\n\n1. **Netflix या YouTube पर सिफारिशें (Recommendations):** आप जो वीडियो या फिल्में देखते हैं, मशीन लर्निंग समझ जाती है कि आपको किस तरह का कंटेंट पसंद है और फिर उसी हिसाब से नई चीजें सुझाती है।\n2. **Google Photos:** जब आप अपनी गैलरी में किसी खास दोस्त की तस्वीरें ढूंढते हैं, तो Google उन चेहरों को पहचान कर अलग छांट लेता है।\n3. **Google Translate / Voice Assistant (Siri/Alexa):** भाषा का अनुवाद करना या हमारी आवाज़ को समझकर उसका जवाब देना मशीन लर्निंग का ही कमाल है।\n4. **स्पैम ईमेल फिल्टर:** आपके ईमेल में जो अनचाहे (Spam) मेल अपने आप 'Spam' फोल्डर में चले जाते हैं, वह भी मशीन लर्निंग की मदद से होता है।\n\n### संक्षेप में:\nमशीन लर्निंग एक ऐसी तकनीक है जिसमें कंप्यूटर **डेटा और अनुभवों से सीखता है**, इंसानों की तरह बार-बार गलती करके खुद में सुधार करता है, और बिना हर बार नया प्रोग्राम लिखे नए काम करना सीख जाता है।",
+        "status": "correct"
+    },
+    {
+        "id": "BS028",
+        "query": "आज के लिए एक प्रेरणादायक विचार बताइए।",
+        "language": "hindi",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "आज का प्रेरणादायक विचार:\n\n> **\"मुश्किलें वो रास्ते हैं, जो हमें हमारी असली ताकत से मिलाती हैं।\"**\n\nयाद रखिए, हर नया दिन आपके लिए एक नई शुरुआत और नई संभावनाएँ लेकर आता है। अपने लक्ष्य की तरफ विश्वास के साथ आगे बढ़ते रहिए!",
+        "status": "correct"
+    },
+    {
+        "id": "BS029",
+        "query": "ORD103 ka current order status check karke batao.",
+        "language": "hinglish",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD103"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD103"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS030",
+        "query": "ORD104 ki delivery track karo aur update batao.",
+        "language": "hinglish",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD104"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD104"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS031",
+        "query": "Mere latest three orders ki list show karo.",
+        "language": "hinglish",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 3
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 3
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS032",
+        "query": "Please mere recent four orders dikha do.",
+        "language": "hinglish",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 4
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 4
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS033",
+        "query": "Mujhe Python aur Java ke beech difference samjhao.",
+        "language": "hinglish",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "Python aur Java dono hi bohot popular programming languages hain, lekin inke kaam karne ka tarika aur inka use-case alag-alag hota hai. \n\nYahan inke beech ke mukhya (main) differences hain:\n\n### 1. Syntax aur Padhne me Aasani (Readability)\n* **Python:** Iska syntax bohot simple aur English language jaisa hota hai. Isme code likhna aur samajhna aasaan hota hai, isiliye beginners ke liye yeh behtar maani jaati hai. Python me code block banane ke liye curly braces `{}` ki jagah indentation (spaces) ka use hota hai.\n* **Java:** Iska syntax thoda lamba aur strict hota hai. Har statement ke baad semicolon (`;`) lagana zaroori hota hai aur code blocks ke liye `{}` use hote hain. Iska code Python ke mukable thoda complex lag sakta hai.\n\n### 2. Execution aur Platform Independence\n* **Python:** Yeh ek **interpreted** language hai. Iska code line-by-line execute hota hai, jo debugging ko aasaan banata hai par speed me thoda slow ho sakta hai.\n* **Java:** Yeh **compiled aur interpreted** dono hai. Java code pehle Bytecode me compile hota hai aur phir JVM (Java Virtual Machine) ke dwara run hota hai. Iska famous slogan hai: *\"Write Once, Run Anywhere\"* (WORA).\n\n### 3. Typing (Variable Declaration)\n* **Python:** Yeh **Dynamically Typed** language hai. Isme variable ka type pehle se batane ki zaroorat nahi hoti (jaise `x = 10` likhte hi Python khud samajh jata hai ki yeh integer hai).\n* **Java:** Yeh **Statically Typed** language hai. Isme variable use karne se pehle uska type batana padta hai (jaise `int x = 10;`).\n\n### 4. Speed (Performance)\n* **Python:** Dynamic nature aur interpretation ki wajah se Python ki execution speed Java se aamtaur par kam hoti hai.\n* **Java:** Compiled hone aur JVM ki optimization ki wajah se Java kafi tezi se run hoti hai aur bade applications ke liye behtar performance deti hai.\n\n### 5. Main Uses (Kahan use hoti hain?)\n* **Python:** \n  * Artificial Intelligence (AI) aur Machine Learning (ML)\n  * Data Science aur Data Analysis\n  * Web Development (Django, Flask)\n  * Automation aur Scripting\n* **Java:** \n  * Enterprise-level Applications (Badi companies ke bade software)\n  * Android App Development\n  * Web Applications aur Server-side programming\n  * Big Data Technologies (jaise Hadoop)\n\n---\n\n**Sankshep me (In Short):**\nAgar aapko ek aasaan language se shuruat karni hai ya AI/Data Science me jana hai, toh **Python** chunen. Agar aapko badi companies ke secure apps, Android apps ya high-performance software banane hain, toh **Java** behtar option hai.",
+        "status": "correct"
+    },
+    {
+        "id": "BS034",
+        "query": "Mere startup ke liye kuch creative names suggest karo.",
+        "language": "hinglish",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "Bilkul! Aapke startup ke liye kuch creative aur catchy naam suggest kar raha hoon. Lekin isme thodi aur madat ke liye, kya aap bata sakte hain ki aapka startup kis domain ya industry mein hai (jaise ki Tech, Food, E-commerce, EdTech, Finance, etc.)?\n\nTab tak, kuch alag-alag categories ke hisaab se yeh general creative names dekh sakte hain:\n\n### 1. Modern & Techy (Short & Catchy)\n*   **Vortexa** (Kuch energetic aur fast-paced feel dene ke liye)\n*   **Zylo** / **ZyloTech** (Unique aur memorable)\n*   **Nexis** (Next-generation ideas ke liye)\n*   **Krypton** (Strong aur solid brand image)\n\n### 2. Meaningful & Descriptive (Kaam ko darshaane wale)\n*   **Uchaland** / **Uchais** (Growth aur progress ke liye)\n*   **SrijanAI** / **SrijanLabs** (Agar kuch naya create ya build kar rahe hain)\n*   **Karamta** (Effort aur efficiency ke liye)\n*   **PragatiPath** (Progress aur journey ke liye)\n\n### 3. Blend / Portmanteau (Do words ko mila kar)\n*   **FinVibe** (Finance + Vibe)\n*   **EduSphere** (Education + Atmosphere)\n*   **WorkNest** (Work + Cozy space)\n\n---\n\nAapka startup kis cheez se juda hai, yeh batayenge toh main aur bhi zyada targeted aur specific names suggest kar paunga!",
+        "status": "correct"
+    },
+    {
+        "id": "BS035",
+        "query": "Kripya ORD103 ka order status bata dijiye.",
+        "language": "romanized_hindi",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD103"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD103"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS036",
+        "query": "ORD104 ki delivery kahan tak pahunchi hai, track karo.",
+        "language": "romanized_hindi",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD104"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD104"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS037",
+        "query": "Mere pichhle teen orders ki list dikhao.",
+        "language": "romanized_hindi",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 3
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 3
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS038",
+        "query": "Mujhe apne haal ke chaar orders dekhne hain.",
+        "language": "romanized_hindi",
+        "category": "tool_call",
+        "expected_tool": "get_recent_orders",
+        "expected_arguments": {
+            "count": 4
+        },
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 4
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS039",
+        "query": "Mujhe cloud computing ke baare mein samjhao.",
+        "language": "romanized_hindi",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "**Cloud Computing** (क्लाउड कंप्यूटिंग) ek aisi technology hai jiske zariye hum data (jaise files, photos, videos) aur software ko apne computer ki hard drive mein rakhne ki bajaye **internet par store aur access** karte hain.\n\nIsey aasan bhasha mein samajhne ke liye ek udaharan dekhte hain:\n\n### Ek Udaharan (Example)\nPehle ke samay mein hum gaane sunne ke liye CDs ya cassettes (hard drive ki tarah) rakhte the. Aajkal hum **Spotify** ya **YouTube** par gaane sunte hain—gaane internet par server par store hote hain aur hum jab chahe stream kar lete hain. Humein apne phone mein gaane download karke jagah gherne ki zaroorat nahi padti. Cloud computing bhi kuch aisi hi hoti hai, bas ye sirf gaane nahi balki poori computing power, storage aur applications ke liye hoti hai.\n\n---\n\n### Cloud Computing ke Mukhya Fayde (Benefits)\n\n1. **Kahin Se Bhi Access (Accessibility):** Aap apna data ya app duniya ke kisi bhi kone se internet ke zariye access kar sakte hain.\n2. **Kharche ki Bachat (Cost-Effective):** Aapko bade-bade servers ya hardware khareedne ki zaroorat nahi padti. Aap sirf utna hi pay karte hain jitna aap use karte hain (Pay-as-you-go).\n3. **Scalability:** Agar aapka business badhta hai, toh aap asani se zyada storage ya power le sakte hain, aur zarurat padne par kam bhi kar sakte hain.\n4. **Security & Backup:** Cloud provider aapke data ka backup rakhte hain aur high security dete hain, jisse data khone ka khatra kam ho jata hai.\n\n---\n\n### Cloud Computing ke 3 Mukhya Models (Types of Services)\n\n1. **IaaS (Infrastructure as a Service):** Isme aapko virtual computers, storage aur networking milti hai. (Jaise: Amazon EC2)\n2. **PaaS (Platform as a Service):** Isme developers ko applications banane aur test karne ke liye ek platform milta hai. (Jaise: Google App Engine)\n3. **SaaS (Software as a Service):** Isme aapko ready-made software internet ke zariye milte hain, jinhe install karne ki zaroorat nahi hoti. (Jaise: Google Drive, Microsoft 365, Gmail)\n\n---\n\n### Prasiddh Cloud Providers (Popular Services)\n* **Amazon Web Services (AWS)**\n* **Microsoft Azure**\n* **Google Cloud Platform (GCP)**\n\nAgar aapko isme se kisi khas topic ya service ke baare mein aur detail mein janna ho, toh aap pooch sakte hain!",
+        "status": "correct"
+    },
+    {
+        "id": "BS040",
+        "query": "Mere liye ek motivational quote likho.",
+        "language": "romanized_hindi",
+        "category": "no_tool",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": null,
+        "predicted_arguments": {},
+        "response_text": "\"Har nayi subah aapko ek naya mauka deti hai. Khud par vishwas rakhiye, mehnat karte jaiye, aur apni manzil ki taraf badhte jaiye — safalta aapki hi hogi!\" \n\nKya main aapki kisi aur kaam mein madad kar sakta hoon?",
+        "status": "correct"
+    },
+    {
+        "id": "BS041",
+        "query": "Has ORD103 been processed yet, or is it still waiting?",
+        "language": "english",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD103"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD103"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS042",
+        "query": "Did my ORD101 parcel leave the sorting facility yet?",
+        "language": "english",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS043",
+        "query": "Can you track my order? I want to know where it is.",
+        "language": "english",
+        "category": "clarification",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 1
+        },
+        "response_text": "",
+        "status": "incorrect_tool_call"
+    },
+    {
+        "id": "BS044",
+        "query": "क्या ORD104 का ऑर्डर रद्द हो चुका है?",
+        "language": "hindi",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD104"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD104"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS045",
+        "query": "मेरा पार्सल ORD101 अभी किस जगह पर है?",
+        "language": "hindi",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS046",
+        "query": "कृपया मेरी डिलीवरी ट्रैक कर दीजिए।",
+        "language": "hindi",
+        "category": "clarification",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 1
+        },
+        "response_text": "",
+        "status": "incorrect_tool_call"
+    },
+    {
+        "id": "BS047",
+        "query": "ORD103 abhi processing mein hai ya ship ho gaya?",
+        "language": "hinglish",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD103"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD103"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS048",
+        "query": "ORD101 sorting facility se nikal gaya kya?",
+        "language": "hinglish",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS049",
+        "query": "Mera parcel track kar do, abhi kahan hai?",
+        "language": "hinglish",
+        "category": "clarification",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 1
+        },
+        "response_text": "",
+        "status": "incorrect_tool_call"
+    },
+    {
+        "id": "BS050",
+        "query": "ORD104 wala order cancel hua hai kya?",
+        "language": "romanized_hindi",
+        "category": "tool_call",
+        "expected_tool": "get_order_status",
+        "expected_arguments": {
+            "order_id": "ORD104"
+        },
+        "predicted_tool": "get_order_status",
+        "predicted_arguments": {
+            "order_id": "ORD104"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS051",
+        "query": "ORD101 ka parcel sorting facility se aage badha ya nahi?",
+        "language": "romanized_hindi",
+        "category": "tool_call",
+        "expected_tool": "track_delivery",
+        "expected_arguments": {
+            "order_id": "ORD101"
+        },
+        "predicted_tool": "track_delivery",
+        "predicted_arguments": {
+            "order_id": "ORD101"
+        },
+        "response_text": "",
+        "status": "correct"
+    },
+    {
+        "id": "BS052",
+        "query": "Meri delivery track karni hai, batao kahan hai.",
+        "language": "romanized_hindi",
+        "category": "clarification",
+        "expected_tool": null,
+        "expected_arguments": {},
+        "predicted_tool": "get_recent_orders",
+        "predicted_arguments": {
+            "count": 1
+        },
+        "response_text": "",
+        "status": "incorrect_tool_call"
+    }
+]
