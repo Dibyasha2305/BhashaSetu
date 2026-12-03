@@ -127,5 +127,197 @@
     "category": "no_tool",
     "expected_tool": null,
     "expected_arguments": {}
+  },
+  {
+    "id": "BS017",
+    "query": "Could you tell me the current status of order ORD103?",
+    "language": "english",
+    "category": "tool_call",
+    "expected_tool": "get_order_status",
+    "expected_arguments": {"order_id": "ORD103"}
+  },
+  {
+    "id": "BS018",
+    "query": "I want to track the shipment for ORD104. Where is it in the delivery process?",
+    "language": "english",
+    "category": "tool_call",
+    "expected_tool": "track_delivery",
+    "expected_arguments": {"order_id": "ORD104"}
+  },
+  {
+    "id": "BS019",
+    "query": "Fetch my three most recent orders.",
+    "language": "english",
+    "category": "tool_call",
+    "expected_tool": "get_recent_orders",
+    "expected_arguments": {"count": 3}
+  },
+  {
+    "id": "BS020",
+    "query": "Please show me the latest four orders from my account.",
+    "language": "english",
+    "category": "tool_call",
+    "expected_tool": "get_recent_orders",
+    "expected_arguments": {"count": 4}
+  },
+  {
+    "id": "BS021",
+    "query": "What is the difference between artificial intelligence and machine learning?",
+    "language": "english",
+    "category": "no_tool",
+    "expected_tool": null,
+    "expected_arguments": {}
+  },
+ {
+    "id": "BS022",
+    "query": "Mere friend ke liye ek short birthday message likho.",
+    "language": "hinglish",
+    "category": "no_tool",
+    "expected_tool": null,
+    "expected_arguments": {}
+},
+  {
+    "id": "BS023",
+    "query": "कृपया मेरे ऑर्डर ORD103 की वर्तमान स्थिति बताइए।",
+    "language": "hindi",
+    "category": "tool_call",
+    "expected_tool": "get_order_status",
+    "expected_arguments": {"order_id": "ORD103"}
+  },
+  {
+    "id": "BS024",
+    "query": "ORD104 की डिलीवरी कहाँ तक पहुँची है, इसे ट्रैक करें।",
+    "language": "hindi",
+    "category": "tool_call",
+    "expected_tool": "track_delivery",
+    "expected_arguments": {"order_id": "ORD104"}
+  },
+  {
+    "id": "BS025",
+    "query": "मेरे पिछले तीन ऑर्डर दिखाइए।",
+    "language": "hindi",
+    "category": "tool_call",
+    "expected_tool": "get_recent_orders",
+    "expected_arguments": {"count": 3}
+  },
+  {
+    "id": "BS026",
+    "query": "मेरे हाल के चार ऑर्डर की सूची दीजिए।",
+    "language": "hindi",
+    "category": "tool_call",
+    "expected_tool": "get_recent_orders",
+    "expected_arguments": {"count": 4}
+  },
+  {
+    "id": "BS027",
+    "query": "मुझे मशीन लर्निंग आसान भाषा में समझाइए।",
+    "language": "hindi",
+    "category": "no_tool",
+    "expected_tool": null,
+    "expected_arguments": {}
+  },
+  {
+    "id": "BS028",
+    "query": "आज के लिए एक प्रेरणादायक विचार बताइए।",
+    "language": "hindi",
+    "category": "no_tool",
+    "expected_tool": null,
+    "expected_arguments": {}
+  },
+  {
+    "id": "BS029",
+    "query": "ORD103 ka current order status check karke batao.",
+    "language": "hinglish",
+    "category": "tool_call",
+    "expected_tool": "get_order_status",
+    "expected_arguments": {"order_id": "ORD103"}
+  },
+  {
+    "id": "BS030",
+    "query": "ORD104 ki delivery track karo aur update batao.",
+    "language": "hinglish",
+    "category": "tool_call",
+    "expected_tool": "track_delivery",
+    "expected_arguments": {"order_id": "ORD104"}
+  },
+  {
+    "id": "BS031",
+    "query": "Mere latest three orders ki list show karo.",
+    "language": "hinglish",
+    "category": "tool_call",
+    "expected_tool": "get_recent_orders",
+    "expected_arguments": {"count": 3}
+  },
+  {
+    "id": "BS032",
+    "query": "Please mere recent four orders dikha do.",
+    "language": "hinglish",
+    "category": "tool_call",
+    "expected_tool": "get_recent_orders",
+    "expected_arguments": {"count": 4}
+  },
+  {
+    "id": "BS033",
+    "query": "Mujhe Python aur Java ke beech difference samjhao.",
+    "language": "hinglish",
+    "category": "no_tool",
+    "expected_tool": null,
+    "expected_arguments": {}
+  },
+{
+    "id": "BS034",
+    "query": "Mere startup ke liye kuch creative names suggest karo.",
+    "language": "hinglish",
+    "category": "no_tool",
+    "expected_tool": null,
+    "expected_arguments": {}
+},
+  {
+    "id": "BS035",
+    "query": "Kripya ORD103 ka order status bata dijiye.",
+    "language": "romanized_hindi",
+    "category": "tool_call",
+    "expected_tool": "get_order_status",
+    "expected_arguments": {"order_id": "ORD103"}
+  },
+  {
+    "id": "BS036",
+    "query": "ORD104 ki delivery kahan tak pahunchi hai, track karo.",
+    "language": "romanized_hindi",
+    "category": "tool_call",
+    "expected_tool": "track_delivery",
+    "expected_arguments": {"order_id": "ORD104"}
+  },
+  {
+    "id": "BS037",
+    "query": "Mere pichhle teen orders ki list dikhao.",
+    "language": "romanized_hindi",
+    "category": "tool_call",
+    "expected_tool": "get_recent_orders",
+    "expected_arguments": {"count": 3}
+  },
+  {
+    "id": "BS038",
+    "query": "Mujhe apne haal ke chaar orders dekhne hain.",
+    "language": "romanized_hindi",
+    "category": "tool_call",
+    "expected_tool": "get_recent_orders",
+    "expected_arguments": {"count": 4}
+  },
+  {
+    "id": "BS039",
+    "query": "Mujhe cloud computing ke baare mein samjhao.",
+    "language": "romanized_hindi",
+    "category": "no_tool",
+    "expected_tool": null,
+    "expected_arguments": {}
+  },
+  {
+    "id": "BS040",
+    "query": "Mere liye ek motivational quote likho.",
+    "language": "romanized_hindi",
+    "category": "no_tool",
+    "expected_tool": null,
+    "expected_arguments": {}
   }
 ]
