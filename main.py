@@ -16,6 +16,7 @@ from google.genai import types
 from llm.model import client, model_name
 from tools.tool_registry import execute_tool
 from tools.tool_schemas import TOOL_SCHEMAS
+from agent.runner import run_agent as execute_agent
 
 
 # --------------------------------------------------
@@ -71,6 +72,11 @@ class BenchmarkRequest(BaseModel):
     dataset: str = "all"
     limit: Optional[int] = Field(default=None, ge=1, le=60)
     category: Optional[str] = None
+
+
+class AgentRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+    thread_id: str = Field(min_length=1, max_length=100)
 
 
 # --------------------------------------------------
@@ -900,4 +906,77 @@ def run_benchmark(request: BenchmarkRequest):
 
         "results": results,
     }
+
+# --------------------------------------------------
+# AGENT LAB API
+# --------------------------------------------------
+
+@app.post("/api/agent/run")
+def run_agent_endpoint(request: AgentRequest):
+
+    message = request.message.strip()
+    thread_id = request.thread_id.strip()
+
+    if not message:
+        raise HTTPException(
+            status_code=400,
+            detail="Message cannot be empty."
+        )
+
+    if not thread_id:
+        raise HTTPException(
+            status_code=400,
+            detail="Thread ID cannot be empty."
+        )
+
+    try:
+        events = execute_agent(
+            user_input=message,
+            thread_id=thread_id
+        )
+
+        response = next(
+            (
+                event["response"]
+                for event in reversed(events)
+                if event["type"] == "agent_response"
+            ),
+            None
+        )
+
+        error_event = next(
+            (
+                event
+                for event in events
+                if event["type"] == "agent_error"
+            ),
+            None
+        )
+
+        if error_event:
+            raise HTTPException(
+                status_code=502,
+                detail=error_event.get(
+                    "error",
+                    "Agent execution failed."
+                )
+            )
+
+        return {
+            "status": "success",
+            "thread_id": thread_id,
+            "response": response,
+            "events": events
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception as error:
+        logger.exception("Agent execution failed")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Agent execution failed."
+        )
 

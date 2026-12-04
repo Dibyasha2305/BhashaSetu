@@ -1,0 +1,193 @@
+{
+    "project": "BhashaSetu Agent Lab",
+    "timestamp": "2026-12-04T10:46:26.526390+00:00",
+    "summary": {
+        "total_tests": 12,
+        "passed": 12,
+        "failed": 0,
+        "pass_rate": 100.0,
+        "tool_selection_accuracy": 100.0,
+        "content_accuracy": 100.0
+    },
+    "results": [
+        {
+            "id": "EN_01",
+            "language": "English",
+            "passed": true,
+            "expected_tool": "track_order_delivery",
+            "actual_tools": [
+                "track_order_delivery"
+            ],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "Your order ORD101 is currently **In Transit** and is located at the Bhopal Sorting Facility. It is estimated to be delivered by 2026-12-05.",
+            "errors": []
+        },
+        {
+            "id": "EN_02",
+            "language": "English",
+            "passed": true,
+            "expected_tool": "check_order_status",
+            "actual_tools": [
+                "check_order_status"
+            ],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "Order ORD102 has been delivered. The total amount is ₹800.",
+            "errors": []
+        },
+        {
+            "id": "EN_03",
+            "language": "English",
+            "passed": true,
+            "expected_tool": "get_customer_recent_orders",
+            "actual_tools": [
+                "get_customer_recent_orders"
+            ],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "Here are your recent orders:\n\n1. **Order ID:** ORD101 - Amount: ₹1200 - Status: Shipped\n2. **Order ID:** ORD102 - Amount: ₹800 - Status: Delivered3. **Order ID:** ORD103 - Amount: ₹1500 - Status: Processing\n4. **Order ID:** ORD104 - Amount: ₹600 - Status: Cancelled\n\nWhich order would you like to know more about?",
+            "errors": []
+        },
+        {
+            "id": "HI_01",
+            "language": "Hindi",
+            "passed": true,
+            "expected_tool": "track_order_delivery",
+            "actual_tools": [
+                "track_order_delivery"
+            ],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "आपका order ORD101 अभी Bhopal Sorting Facility में है और \"In Transit\" है। इसकी संभावित डिलीवरी 5 December 2026 तक होने की उम्मीद है।",
+            "errors": []
+        },
+        {
+            "id": "HI_02",
+            "language": "Hindi",
+            "passed": true,
+            "expected_tool": "check_order_status",
+            "actual_tools": [
+                "check_order_status"
+            ],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "Order ORD104 cancel हो चुका है, इसलिए यह डिलीवर नहीं किया जाएगा। इसकी कुल राशि ₹600 है।",
+            "errors": []
+        },
+        {
+            "id": "HI_03",
+            "language": "Hindi",
+            "passed": true,
+            "expected_tool": "get_customer_recent_orders",
+            "actual_tools": [
+                "get_customer_recent_orders"
+            ],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "आपके हाल के ऑर्डर्स ये रहे:\n\n1. **ORD101** - ₹1200 (Shipped)\n2. **ORD102** - ₹800 (Delivered)\n3. **ORD103** - ₹1500 (Processing)\n4. **ORD104** - ₹600 (Cancelled)\n\nआप इनमें से किस ऑर्डर के बारे में और जानना चाहते हैं?",
+            "errors": []
+        },
+        {
+            "id": "HINGLISH_01",
+            "language": "Hinglish",
+            "passed": true,
+            "expected_tool": "track_order_delivery",
+            "actual_tools": [
+                "track_order_delivery"
+            ],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "Order ORD103abhi Seller Warehouse mein hai aur abhi dispatch nahi hua hai. Iski estimated delivery date 7 December 2026 hai.",
+            "errors": []
+        },
+        {
+            "id": "HINGLISH_02",
+            "language": "Hinglish",
+            "passed": true,
+            "expected_tool": "check_order_status",
+            "actual_tools": [
+                "check_order_status"
+            ],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "Aapka order **ORD104** cancelled hai, isliye yeh deliver nahi hoga. Iska total amount ₹600 hai.",
+            "errors": []
+        },
+        {
+            "id": "HINGLISH_03",
+            "language": "Hinglish",
+            "passed": true,
+            "expected_tool": "get_customer_recent_orders",
+            "actual_tools": [
+                "get_customer_recent_orders"
+            ],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "Aapke kuch recent orders ye hain:\n- Order ID: **ORD101** (Amount: ₹1200, Status: Shipped)\n- Order ID: **ORD102** (Amount: ₹800, Status: Delivered)\n- Order ID: **ORD103** (Amount: ₹1500, Status: Processing)\n- Order ID: **ORD104** (Amount: ₹600, Status: Cancelled)\n\nAapko inme se kis order ke baare mein aur jaankari chahiye?",
+            "errors": []
+        },
+        {
+            "id": "MEMORY_01",
+            "language": "Hinglish",
+            "passed": true,
+            "expected_tool": "track_order_delivery",
+            "actual_tools": [
+                "track_order_delivery",
+                "track_order_delivery"
+            ],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "Aapka order ORD103 7 December 2026 tak aane ki ummeed hai. Filhal yeh seller warehouse par hai aur abhi dispatch nahi hua hai.",
+            "errors": []
+        },
+        {
+            "id": "AMBIGUOUS_01",
+            "language": "Hinglish",
+            "passed": true,
+            "expected_tool": null,
+            "actual_tools": [],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "Aapka order kab aayega, yeh jaanane ke liye mujhe aapke order ID ki zaroorat padegi. Kya aap mujhe apna order ID bata sakte hain?",
+            "errors": []
+        },
+        {
+            "id": "MEMORY_02",
+            "language": "English",
+            "passed": true,
+            "expected_tool": "track_order_delivery",
+            "actual_tools": [
+                "track_order_delivery"
+            ],
+            "tool_selection_pass": true,
+            "content_pass": true,
+            "ambiguity_pass": true,
+            "missing_keywords": [],
+            "response": "No, order ORD104 is cancelled and will not be delivered.",
+            "errors": []
+        }
+    ]
+}
