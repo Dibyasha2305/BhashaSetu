@@ -4,3 +4,7 @@ python-dotenv
 google-genai
 fastapi
 uvicorn[standard]
+langchain-core
+langchain
+langgraph
+langchain-google-genai
