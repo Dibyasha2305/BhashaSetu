@@ -8,6 +8,7 @@ const API_BASE_URL =
 const navItems = [
   ["Overview", "◫"],
   ["Playground", "⌘"],
+  ["Agent Lab", "✳"],
   ["Benchmark Studio", "▤"],
   ["Dataset Explorer", "▦"],
   ["Model Arena", "⚖"],
@@ -60,6 +61,10 @@ function formatCategory(category) {
   return categoryLabels[category] || category || "Unknown";
 }
 
+function createThreadId() {
+  return globalThis.crypto?.randomUUID?.() || `thread_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
 export default function App() {
   const [page, setPage] = useState("Overview");
   const [dark, setDark] = useState(false);
@@ -89,6 +94,14 @@ export default function App() {
   // Other page state
   const [benchmarkDone, setBenchmarkDone] = useState(false);
   const [activeChart, setActiveChart] = useState("language");
+
+  // Agent Lab state (separate from the direct Gemini Playground/benchmark).
+  const [agentThreadId, setAgentThreadId] = useState(createThreadId);
+  const [agentInput, setAgentInput] = useState("");
+  const [agentMessages, setAgentMessages] = useState([]);
+  const [agentEvents, setAgentEvents] = useState([]);
+  const [agentRunning, setAgentRunning] = useState(false);
+  const [agentError, setAgentError] = useState("");
 
   // Load dataset from backend whenever filters change.
   useEffect(() => {
@@ -255,6 +268,52 @@ export default function App() {
   function startBenchmark() {
     setBenchmarkDone(false);
     setTimeout(() => setBenchmarkDone(true), 1000);
+  }
+
+  async function sendAgentMessage(event) {
+    event?.preventDefault();
+    const message = agentInput.trim();
+    if (!message || agentRunning) return;
+
+    setAgentInput("");
+    setAgentError("");
+    setAgentEvents([]);
+    setAgentMessages((current) => [
+      ...current,
+      { role: "user", content: message },
+    ]);
+    setAgentRunning(true);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/agent/run`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, thread_id: agentThreadId }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.detail || `Agent request failed (${response.status})`);
+      }
+
+      setAgentEvents(data.events || []);
+      setAgentMessages((current) => [
+        ...current,
+        { role: "assistant", content: data.response || "The agent returned no text response." },
+      ]);
+    } catch (error) {
+      setAgentError(error.message || "Unable to connect to the Agent Lab API.");
+    } finally {
+      setAgentRunning(false);
+    }
+  }
+
+  function startNewAgentConversation() {
+    if (agentRunning) return;
+    setAgentThreadId(createThreadId());
+    setAgentMessages([]);
+    setAgentEvents([]);
+    setAgentInput("");
+    setAgentError("");
   }
 
   function tryTaskInPlayground(task) {
@@ -739,6 +798,131 @@ export default function App() {
                   )}
                 </section>
               </div>
+            </>
+          )}
+
+          {/* AGENT LAB */}
+          {page === "Agent Lab" && (
+            <>
+              <PageTitle
+                eyebrow="LANGGRAPH · MULTI-TURN AGENT"
+                title="Agent Lab"
+                subtitle="Explore multilingual conversations, tool execution and contextual memory."
+              />
+
+              <div className="agent-lab-layout">
+                <section className="panel agent-chat-panel">
+                  <div className="agent-panel-heading">
+                    <div>
+                      <span className="eyebrow">CONVERSATION WORKSPACE</span>
+                      <h3>Talk to BhashaSetu</h3>
+                    </div>
+                    <button className="secondary-btn agent-new-btn" onClick={startNewAgentConversation} disabled={agentRunning}>
+                      + New conversation
+                    </button>
+                  </div>
+
+                  <div className="agent-session-meta">
+                    <span className="agent-status-dot" /> Memory session
+                    <code title={agentThreadId}>{agentThreadId}</code>
+                  </div>
+
+                  <div className="agent-messages" aria-live="polite">
+                    {agentMessages.length === 0 && !agentRunning && (
+                      <div className="agent-welcome">
+                        <div className="empty-orbit">✳</div>
+                        <strong>Start a multilingual conversation</strong>
+                        <p>Try asking about an order, then follow up without repeating its ID.</p>
+                        <div className="agent-suggestions">
+                          {[
+                            "Mera order ORD103 track karo.",
+                            "Where is my order ORD101?",
+                            "मेरा ऑर्डर ORD102 कहाँ है?",
+                          ].map((sample) => (
+                            <button key={sample} onClick={() => setAgentInput(sample)}>{sample}</button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {agentMessages.map((message, index) => (
+                      <div className={`agent-message ${message.role}`} key={`${message.role}-${index}`}>
+                        <span>{message.role === "user" ? "YOU" : "BHASHASETU AGENT"}</span>
+                        <p>{message.content}</p>
+                      </div>
+                    ))}
+
+                    {agentRunning && (
+                      <div className="agent-thinking"><div className="loading-ring" /> Agent is thinking and executing tools...</div>
+                    )}
+                  </div>
+
+                  {agentError && (
+                    <div className="error-message">
+                      <strong>Agent request failed</strong>
+                      <p>{agentError}</p>
+                    </div>
+                  )}
+
+                  <form className="agent-composer" onSubmit={sendAgentMessage}>
+                    <textarea
+                      value={agentInput}
+                      onChange={(event) => setAgentInput(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" && !event.shiftKey) {
+                          event.preventDefault();
+                          sendAgentMessage(event);
+                        }
+                      }}
+                      placeholder="Ask in English, Hindi or Hinglish..."
+                      rows={3}
+                      disabled={agentRunning}
+                    />
+                    <div className="agent-composer-footer">
+                      <span>Enter to send · Shift + Enter for a new line</span>
+                      <button className="primary-btn" type="submit" disabled={agentRunning || !agentInput.trim()}>
+                        {agentRunning ? "Running..." : "Send message ↗"}
+                      </button>
+                    </div>
+                  </form>
+                </section>
+
+                <section className="panel agent-trace-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <span className="eyebrow">LIVE EXECUTION TRACE</span>
+                      <h3>Agent activity</h3>
+                    </div>
+                    <span className="mini-tag">LANGGRAPH</span>
+                  </div>
+
+                  {agentEvents.length === 0 ? (
+                    <div className="empty-trace agent-empty-trace">
+                      <div className="empty-orbit">⌘</div>
+                      <strong>No execution events yet</strong>
+                      <p>Tool calls, arguments, results and agent responses will appear here.</p>
+                    </div>
+                  ) : (
+                    <div className="agent-event-list">
+                      {agentEvents.map((item, index) => (
+                        <div className="agent-event" key={`${item.execution_id}-${index}`}>
+                          <div className="agent-event-topline">
+                            <span className={`agent-event-type ${item.type}`}>{item.type.replaceAll("_", " ")}</span>
+                            <small>{item.timestamp ? new Date(item.timestamp).toLocaleTimeString() : ""}</small>
+                          </div>
+                          {item.tool && <strong>{item.tool}</strong>}
+                          {item.arguments && <><small>Arguments</small><pre>{JSON.stringify(item.arguments, null, 2)}</pre></>}
+                          {item.result !== undefined && <><small>Tool result</small><pre>{JSON.stringify(item.result, null, 2)}</pre></>}
+                          {item.response && <p>{item.response}</p>}
+                          {item.error && <p className="agent-event-error">{item.error}</p>}
+                          {item.status && <small>Status: {item.status}</small>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              </div>
+              <p className="demo-hint">Memory currently uses an in-process LangGraph checkpointer. Conversations reset when the backend process restarts.</p>
             </>
           )}
 
